@@ -14,7 +14,7 @@ struct MazeBoardView: View {
     let cat1Pos: (row: Int, col: Int)
     let cat2Pos: (row: Int, col: Int)
     let cat3Pos: (row: Int, col: Int)
-    
+
     var body: some View {
         VStack(spacing: 3) {
             ForEach(0..<grid.count, id: \.self) { r in
@@ -46,12 +46,12 @@ struct MazeBoardView: View {
 
             // 繪製起司
             if grid[r][c] == .cheese {
-                
+
                 Circle()
                     .fill(CutePalette.softYellow)
                     .frame(width: 10, height: 10)
             } else if grid[r][c] == .bigCheese {
-                
+
                 Circle()
                     .fill(CutePalette.softOrange)
                     .frame(width: 18, height: 18)

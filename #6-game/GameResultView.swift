@@ -12,7 +12,7 @@ struct GameResultView: View {
     let score: Int
     let elapsedSeconds: Int
     let onRestart: () -> Void
-    
+
     var body: some View {
         VStack(spacing: 24) {
             // 【if-else 判斷】過關或失敗的標題與圖示
@@ -37,7 +37,7 @@ struct GameResultView: View {
                     .font(.subheadline)
                     .foregroundColor(CutePalette.textPrimary.opacity(0.7))
             }
-            
+
             // 成績結算卡片
             VStack(spacing: 14) {
                 HStack {
@@ -48,9 +48,9 @@ struct GameResultView: View {
                         .fontWeight(.bold)
                         .foregroundColor(CutePalette.textPrimary)
                 }
-                
+
                 Divider()
-                
+
                 HStack {
                     Text("花費時間")
                         .foregroundColor(CutePalette.textPrimary.opacity(0.8))
@@ -64,9 +64,14 @@ struct GameResultView: View {
             .padding(22)
             .background(CutePalette.cardBg)
             .cornerRadius(20)
-            .shadow(color: CutePalette.wall.opacity(0.25), radius: 8, x: 0, y: 4)
+            .shadow(
+                color: CutePalette.wall.opacity(0.25),
+                radius: 8,
+                x: 0,
+                y: 4
+            )
             .padding(.horizontal, 40)
-            
+
             // 重新開始按鈕
             Button(action: onRestart) {
                 Text("再玩一次")
@@ -76,7 +81,12 @@ struct GameResultView: View {
                     .padding(.vertical, 14)
                     .background(CutePalette.accentBlue)
                     .cornerRadius(25)
-                    .shadow(color: CutePalette.accentBlue.opacity(0.4), radius: 5, x: 0, y: 3)
+                    .shadow(
+                        color: CutePalette.accentBlue.opacity(0.4),
+                        radius: 5,
+                        x: 0,
+                        y: 3
+                    )
             }
             .padding(.top, 8)
         }

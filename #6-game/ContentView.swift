@@ -109,6 +109,7 @@ struct ContentView: View {
         }
         .onAppear {
             resetGame()
+            BackgroundMusicManager.shared.start()
         }
         .onReceive(timer) { _ in
             if gameState == .playing {
